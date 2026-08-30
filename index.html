@@ -336,6 +336,7 @@
   let deck = [];
   let selected = [];
   let locked = false;
+  let lastReading = null;
 
   function shuffle(arr){
     const a = arr.slice();
@@ -391,7 +392,11 @@
       </div>
     `).join("");
 
-    const reading = READINGS[Math.floor(Math.random() * READINGS.length)];
+    let reading;
+    do {
+      reading = READINGS[Math.floor(Math.random() * READINGS.length)];
+    } while (reading === lastReading && READINGS.length > 1);
+    lastReading = reading;
     readingText.textContent = reading;
 
     overlay.classList.add("show");
